@@ -1,0 +1,7 @@
+name,email,balance,account
+ Alice   Morgan , ALICE@EXAMPLE.COM ,"$1,250.50",00120
+Bob Smith, bob@example.com ,42,00121
+ Alice Morgan ,alice@example.com,1250.50,00120
+ Cara Jones , CARA@example.com ,unknown,00122
+, ,,
+Dana Cole,dana@example.com,-12.50,00123

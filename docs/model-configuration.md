@@ -1,0 +1,13 @@
+# Local AI feasibility — inspected 2026-11-14
+
+Actual hardware: NVIDIA GeForce RTX 5090; 32,607 MiB total VRAM, 32,109 MiB free at inspection. Existing Python environment: PyTorch 2.9.1+cu128, CUDA runtime 12.8, CUDA available. These are host facts, not inference results.
+
+Qwen cache: `~/.cache/huggingface/hub/models--Qwen--Qwen3.6-27B`. Inspected snapshot `6a9e13bd6fc8f0983b9b99948120bc37f49c13e9`; another snapshot `8f33b98937c6031bb49e713dee3e8e185aafd26f` also exists. The config reports `model_type=qwen3_5` and no quantization configuration. Tokenizer exists. Fifteen safetensors files total 55,563,006,400 bytes. An inspected shard's tensor headers report BF16. No weight conversion, checksum/revision validation against upstream, complete checkpoint load or inference was executed.
+
+Those BF16 weights exceed this GPU's VRAM before runtime/KV overhead. The intended 4-bit NF4 path could have different feasibility, but it is **unverified**: vLLM and BitsAndBytes are absent in the inspected host environment, and no OpenAI-compatible server answered at the probed `localhost:8000/v1/models`. Do not equate this one probe with proof that no server exists elsewhere. No large weights were downloaded or changed. Do not use the existing different Ollama Qwen3.5 model as a silent substitute.
+
+Gemma: Ollama responded at `localhost:11434/api/tags` and listed `rag-deepeval-gemma3:4b-q4`, digest `3eb76c18cfa1ac221ea17af85f014f069d382259daba79c6f67d698f5f85c3e1`, size 2,489,759,018 bytes, GGUF, Q4_K_M, 3.9B. This verifies tag/format discovery only; generation and judging were not executed. GGUF Q4_K_M is not BitsAndBytes NF4. DeepEval is absent from the inspected host environment and is not required by deterministic cleaning.
+
+Implemented optional adapter: configurable local OpenAI-compatible endpoint, designated Qwen identity, 60-second timeout, 600-token request budget, bounded text output, structured failure, human-review-only draft persistence. Contract tests use a fake endpoint and explicitly do not verify real Qwen output quality. No retry is used for generation; an operator can retry a failed request without a saved failed draft.
+
+Remaining AI work: install/test an inference environment in isolation using actual compatible versions, validate NF4 loading/tokenizer/runtime support against current primary documentation, measure memory and representative requests, then implement/calibrate Gemma through a supported DeepEval interface if generative drafts are retained for acceptance. Benchmark TTFT/ITL/TPOT, end-to-end latency, concurrency, resource usage and generation quality only after a real server works. No vLLM compatibility or deployment success is claimed.

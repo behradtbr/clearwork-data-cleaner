@@ -1,0 +1,9 @@
+# Security and reliability review
+
+Implemented/tested: UUID artifact namespace; filename sanitization; no client path interpolation into filesystem targets; SQLite bound values; strict typed recipes; UTF-8/CSV shape/cell/column/row validation; request/upload limits; processing admission; optional constant-time bearer-token validation; same-origin API checks and explicit host allowlist; no permissive CORS; CSP with self-hosted scripts/styles; no HTML rendering of dataset content; no caching; nosniff; formula neutralization; template placeholders without attribute access/conversions/format specs; ICS text escaping, UTC conversion and octet-safe folding; failed-run auditing; preserved sources; download only for completed runs; partial-file cleanup and restart failure recording. See tests/test_api.py and tests/test_cleaning.py.
+
+Privacy: datasets remain local. Only explicitly entered draft requests/context can reach the configured Qwen endpoint; the operator must configure a trusted local endpoint. No external messages, calendar writes or model-service exposure were performed.
+
+Operational limits: local single-user design, optional shared token is not per-user authorization; no rate limiting, quotas by user, automatic retention, encryption-at-rest, formal penetration test, dependency advisory audit or production ingress verification. Private data directory permissions do not replace OS/disk security. Browser tab session storage is appropriate only for this local shared-token model. Use one worker; multiple app instances sharing the same directory are unsupported. Long proxy timeouts and sufficient free disk are operator responsibilities. Dataset/history listings are suitable for a local workspace, not an unbounded multi-user archive. Manual retention is documented in README.
+
+Docker configuration is supplied as a deployment candidate; its verification status is in deployment-guide.md. No production-readiness claim.

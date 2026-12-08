@@ -1,0 +1,9 @@
+# Architecture
+
+Classification: local data engineering / workflow automation, with optional generative assistance. One FastAPI process serves a buildless browser interface and typed APIs. Python CSV streaming preserves strings; explicit typed column rules handle transformations. Project-local SQLite stores dataset metadata, run reports and automation records. Original uploads and generated artifacts use opaque IDs under a configurable private data directory. A disk-backed SQLite set provides exact deduplication without an unbounded Python set. A single processing semaphore bounds concurrent expensive work; busy clients receive 409 and may retry.
+
+RAG, embeddings, graph retrieval, autonomous agents, durable distributed workflow engines and LLM-driven cleaning are unnecessary. Reproducible transformations are safer and directly measurable. Generative email drafting is optional and separate from cleaning, through an OpenAI-compatible local Qwen endpoint; the application never sends emails or contacts calendar providers.
+
+Data contract: UTF-8 CSV, nonempty unique headers, at most 200 columns, 1 million rows, 64 KiB per cell, 50 MiB upload by default. Exports neutralize spreadsheet formulas by default; reports count escaped cells. Numeric syntax accepts grouping commas, optional currency symbols, signs and decimal points, with explicit finite Decimal validation. Deduplication occurs after transformations. Preview uses 20 rows; reports count changes per operation (not unique changed rows).
+
+Local service is single-user by default. Set an API token before network access; this is not a multi-tenant service. Data retention is explicit manual deletion or local directory removal while stopped; no cloud storage. Runs are synchronous and bounded; interrupted processing records a failed run on restart. Successful output is published only after atomic replacement. SQLite metadata transactions are short; data files remain available between restarts.

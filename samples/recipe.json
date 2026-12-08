@@ -1,0 +1,1 @@
+{"columns":[{"column":"name","collapse_spaces":true},{"column":"email","case":"lower"},{"column":"balance","kind":"number","invalid":"keep"}],"deduplicate":true,"drop_empty_rows":true,"safe_export":true}
